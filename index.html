@@ -15,9 +15,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20704%20739%22%3E%3Cpath%20fill=%22%23D8322A%22%20fill-rule=%22evenodd%22%20d=%22M0%200%20L0%20627%20L17.2%20627%20L99.5%20485%20L380.5%20485%20L344%20422%20L90%20422%20L90%2090%20L378%2090%20A235%20279.5%200%200%201%20560%20546.3%20L318%20129%20L306%20129%20L157.5%20385%20L252.3%20385%20L312%20282%20L500.9%20607.7%20A235%20279.5%200%200%201%20378%20649%20L93%20649%20L93%20739%20L378%20739%20A325%20369.5%200%200%200%20703%20369.5%20A325%20369.5%200%200%200%20378%200%20Z%22/%3E%3C/svg%3E">
 <title>David Adanero · Personal Trainer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: portada con foto de David → acceso con clave → app con carril lateral agrupado (Inicio, Clientes, Entrenamiento, Gestión).
    Línea de marca: grafito profundo, rojo David Adanero, blanco del logo; versalitas espaciadas como el wordmark original. */
@@ -665,6 +663,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
 .vidph{aspect-ratio:4/3;border-radius:16px;border:1px dashed var(--line-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:var(--surface-2)}
 .vidph p{max-width:34ch;font-size:13px}
 .vframe{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.ytph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;color:#F5F5F3}.ytph p{margin:0;font-size:12.5px;max-width:42ch;color:rgba(245,245,243,.72)}
 .vframe iframe{width:100%;height:100%;border:0;display:block}
 .vidbox{display:flex;flex-direction:column;gap:12px}
 .vbadge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;background:var(--brand);color:#fff;padding:3px 8px;border-radius:999px}
@@ -2141,7 +2140,7 @@ const ytId=u=>{const m=String(u||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)(
 function vidHTML(e,coach){
   if(S.ownv&&S.ownv[e.id])return `<div class="vframe"><video data-ov="ex:${e.id}" controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video></div><div class="row" style="justify-content:space-between;gap:8px;font-size:12.5px"><span class="muted">Vídeo de David</span>${coach?`<button class="btn sm quiet" data-act="delOwnVid" data-id="${e.id}">${ic("trash",13)} Quitar y volver al de referencia</button>`:""}</div>`;
   const vid=vidOf(e.id);const own=!!(S.vids||{})[e.id];const q=encodeURIComponent("técnica "+e.n+" ejercicio");
-  return `${vid?(CAN_EMBED?`<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="Vídeo: ${esc(e.n)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="row" style="justify-content:space-between;gap:8px;font-size:12.5px"><span class="muted">${own?"Vídeo asignado por el entrenador":"Vídeo de referencia · YouTube"}</span><a class="btn sm quiet" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">${ic("play",13)} Abrir en YouTube</a></div>`
+  return `${vid?(CAN_EMBED?`<div class="vframe ytph" id="yt-ph"><span class="dev-ic" style="color:var(--brand)">${ic("video",20)}</span><b>Vídeo de técnica</b><p>Al pulsar se carga el vídeo desde YouTube (Google), que recibe tu dirección IP.</p><button type="button" class="btn primary" data-act="ytLoad" data-vid="${vid}" data-t="${esc(e.n)}">${ic("play",14)} Ver vídeo aquí</button></div><div class="row" style="justify-content:space-between;gap:8px;font-size:12.5px"><span class="muted">${own?"Vídeo asignado por el entrenador":"Vídeo de referencia · YouTube"}</span><a class="btn sm quiet" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">${ic("play",13)} Abrir en YouTube</a></div>`
       :`<div class="vidph" style="aspect-ratio:16/9"><span class="dev-ic" style="color:var(--brand)">${ic("video",20)}</span><b>${own?"Vídeo asignado por David":"Vídeo de técnica"}</b><p class="muted">${esc(e.n)} · explicación paso a paso en YouTube.</p><a class="btn primary" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">${ic("play",14)} Ver vídeo</a></div>`)
     :`<div class="vidph" style="aspect-ratio:16/9"><span class="dev-ic">${ic("video",20)}</span><b>Aún no hay vídeo para este ejercicio</b><p class="muted">Mientras David graba los suyos, puedes asignar un vídeo de referencia de YouTube.</p></div>`}
     <a class="btn" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">${ic("search",15)} Buscar vídeos de referencia en YouTube</a>
@@ -2569,6 +2568,7 @@ const ACT={
   exInfo:d=>exModal(d.id),
   libView:d=>{S.ui.libView=d.v;save();renderView()},
   musPick:d=>{S.ui.libMus=d.id&&S.ui.libMus!==d.id?d.id:null;if(S.ui.libMus){S.ui.libCat="Todas";S.ui.libQ=""}save();renderView();if(S.ui.libMus)libScroll()},
+  ytLoad:d=>{const ph=document.getElementById("yt-ph");if(!ph||!/^[\w-]{11}$/.test(d.vid||""))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+d.vid+"?rel=0&autoplay=1";f.title="Vídeo: "+(d.t||"");f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;ph.classList.remove("ytph");ph.removeAttribute("id");ph.replaceChildren(f)},
   exTab:d=>{const v=d.t==="video";document.getElementById("exd-demo").hidden=v;document.getElementById("exd-ctrl").hidden=v;document.getElementById("exd-video").hidden=!v;document.querySelectorAll('[data-act="exTab"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===d.t))},
   figPlay:()=>{const f=document.getElementById("exd-fig");const b=document.getElementById("exd-play");const paused=f.dataset.paused==="1";f.dataset.paused=paused?"":"1";b.innerHTML=ic(paused?"pause":"play",16);b.setAttribute("aria-label",paused?"Pausa":"Reproducir")},
   figSpeed:d=>{document.getElementById("exd-fig").dataset.speed=d.s;document.querySelectorAll('[data-act="figSpeed"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===d.s))},
